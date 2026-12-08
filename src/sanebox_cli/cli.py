@@ -243,7 +243,9 @@ def folders(folder_name: str, limit: int):
 
             for email in emails[:limit]:
                 table.add_row(
-                    email.get("from", ""), email.get("subject", "")[:50], email.get("date", "")
+                    email.get("from", ""),
+                    (email.get("subject") or "")[:50],
+                    email.get("date", ""),
                 )
             console.print(table)
         else:
