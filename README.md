@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/kleinpanic/sanebox-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/kleinpanic/sanebox-cli/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Command-line interface for SaneBox email management. Train senders, manage blacklist, view digests.
 
@@ -19,7 +19,7 @@ Command-line interface for SaneBox email management. Train senders, manage black
 
 ## Installation
 
-Not published on PyPI; install from GitHub:
+Not on PyPI yet (the CI publishes `v*` tags there once a release is cut); install from GitHub:
 
 ```bash
 pip install git+https://github.com/kleinpanic/sanebox-cli.git
@@ -180,4 +180,4 @@ CI runs the same checks on Python 3.11–3.15.
 
 ## License
 
-GPL-3.0. See [LICENSE](LICENSE).
+MIT, as declared in `pyproject.toml`.

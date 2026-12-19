@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77.0"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,8 +7,7 @@ name = "sanebox-cli"
 version = "0.1.0"
 description = "CLI for SaneBox email management - train folders, manage blacklist, view digests"
 readme = "README.md"
-license = "GPL-3.0-only"
-license-files = ["LICENSE"]
+license = "MIT"
 requires-python = ">=3.11"
 authors = [
     {name = "kleinpanic", email = "kleinpanic@users.noreply.github.com"}
@@ -60,5 +59,6 @@ line-length = 100
 target-version = "py311"
 
 [tool.ruff.lint]
-# Explicit rule set so new ruff releases don't silently change what CI checks.
+# Pin the rule set: ruff 0.17 widened its defaults, so an explicit list keeps
+# new ruff releases from silently changing what CI checks.
 select = ["E", "F", "W", "I", "B", "UP"]
