@@ -1,7 +1,7 @@
 # SaneBox CLI
 
 [![CI](https://github.com/kleinpanic/sanebox-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/kleinpanic/sanebox-cli/actions/workflows/ci.yml)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 
 Command-line interface for SaneBox email management. Train senders, manage blacklist, view digests.
@@ -14,7 +14,7 @@ Command-line interface for SaneBox email management. Train senders, manage black
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.11 or newer
 - A SaneBox account
 
 ## Installation
@@ -176,7 +176,7 @@ pytest tests/ -v
 
 Tests are offline: HTTP calls are mocked and the config directory is redirected
 to a temp dir, so they never touch your real credentials or the SaneBox service.
-CI runs the same checks on Python 3.10–3.14.
+CI runs the same checks on Python 3.11–3.15.
 
 ## License
 
