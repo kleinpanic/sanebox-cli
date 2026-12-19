@@ -1,7 +1,8 @@
 """Tests for SaneBox CLI API module."""
 
+from unittest.mock import MagicMock, Mock, patch
+
 import pytest
-from unittest.mock import Mock, patch, MagicMock
 
 from sanebox_cli.api import SaneBoxAPI, SaneBoxFolder
 from sanebox_cli.auth import AuthManager, SaneBoxCredentials
@@ -98,3 +99,12 @@ def test_request_raises_on_unauthenticated(mock_request):
 
     with pytest.raises(ValueError, match="Not authenticated"):
         api._request("GET", "/test")
+
+
+@patch("sanebox_cli.api.requests.request")
+def test_request_sets_timeout(mock_request):
+    """Requests must not hang forever on a stalled connection."""
+    mock_request.return_value = Mock(status_code=200, json=Mock(return_value={}))
+    api = _make_api_with_mock_auth()
+    api.stats()
+    assert mock_request.call_args.kwargs["timeout"] > 0

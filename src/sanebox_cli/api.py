@@ -12,7 +12,6 @@ responds with official API documentation. Update the path strings once
 we have the real endpoints.
 """
 
-from typing import Optional
 from dataclasses import dataclass
 
 import requests
@@ -24,6 +23,7 @@ console = Console()
 
 # SaneBox API base (actual endpoints TBD from support)
 API_BASE = "https://www.sanebox.com/api"
+REQUEST_TIMEOUT = 15  # seconds; without one a stalled connection hangs the CLI
 
 
 @dataclass
@@ -48,7 +48,7 @@ class SaneBoxAPI:
         "SaneNotSpam",
     ]
 
-    def __init__(self, auth_manager: Optional[AuthManager] = None):
+    def __init__(self, auth_manager: AuthManager | None = None):
         self.auth = auth_manager or AuthManager()
 
     def _request(self, method: str, endpoint: str, **kwargs) -> dict:
@@ -69,6 +69,7 @@ class SaneBoxAPI:
         headers = self.auth.get_auth_headers()
         url = f"{API_BASE}/{endpoint.lstrip('/')}"
 
+        kwargs.setdefault("timeout", REQUEST_TIMEOUT)
         response = requests.request(method=method, url=url, headers=headers, **kwargs)
 
         if response.status_code == 401:

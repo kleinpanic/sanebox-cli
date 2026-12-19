@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,8 +7,9 @@ name = "sanebox-cli"
 version = "0.1.0"
 description = "CLI for SaneBox email management - train folders, manage blacklist, view digests"
 readme = "README.md"
-license = {text = "MIT"}
-requires-python = ">=3.9"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
 authors = [
     {name = "kleinpanic", email = "kleinpanic@users.noreply.github.com"}
 ]
@@ -17,12 +18,12 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
     "requests>=2.28.0",
@@ -36,7 +37,7 @@ dependencies = [
 dev = [
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
-    "black==23.12.1",
+    "black==26.12.0",
     "ruff>=0.1.0",
 ]
 
@@ -52,7 +53,12 @@ where = ["src"]
 
 [tool.black]
 line-length = 100
-target-version = ["py39", "py310", "py311", "py312"]
+target-version = ["py310", "py311", "py312", "py313", "py314"]
 
 [tool.ruff]
 line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# Explicit rule set so new ruff releases don't silently change what CI checks.
+select = ["E", "F", "W", "I", "B", "UP"]
