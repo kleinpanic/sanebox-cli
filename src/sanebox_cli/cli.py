@@ -18,7 +18,7 @@ Usage:
     sanebox blacklist list                    # List blacklisted emails
 
     sanebox folders                           # List SaneBox folders
-    sanebox folders show <name> [--limit N]   # Show emails in folder
+    sanebox folders <name> [--limit N]        # Show emails in folder
 
     sanebox digest                            # Today's filtered email digest
     sanebox stats                             # Usage statistics
@@ -28,8 +28,8 @@ import click
 from rich.console import Console
 from rich.table import Table
 
-from sanebox_cli.auth import AuthManager
 from sanebox_cli.api import SaneBoxAPI
+from sanebox_cli.auth import AuthManager
 
 console = Console()
 

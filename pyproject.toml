@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "CLI for SaneBox email management - train folders, manage blacklist, view digests"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 authors = [
     {name = "kleinpanic", email = "kleinpanic@users.noreply.github.com"}
 ]
@@ -18,10 +18,11 @@ classifiers = [
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
     "requests>=2.28.0",
@@ -35,7 +36,7 @@ dependencies = [
 dev = [
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
-    "black==23.12.1",
+    "black==26.12.0",
     "ruff>=0.1.0",
 ]
 
@@ -51,12 +52,13 @@ where = ["src"]
 
 [tool.black]
 line-length = 100
-target-version = ["py39", "py310", "py311", "py312"]
+target-version = ["py311", "py312", "py313", "py314"]
 
 [tool.ruff]
 line-length = 100
+target-version = "py311"
 
 [tool.ruff.lint]
-# Pin the rule set: ruff 0.17 widened its defaults, which turned CI red on
-# untouched code. E + F is what the project was written against.
-select = ["E", "F"]
+# Pin the rule set: ruff 0.17 widened its defaults, so an explicit list keeps
+# new ruff releases from silently changing what CI checks.
+select = ["E", "F", "W", "I", "B", "UP"]

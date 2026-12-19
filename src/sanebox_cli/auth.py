@@ -8,13 +8,12 @@ Supports two auth methods:
 Allowed accounts are loaded from config, never hardcoded.
 """
 
-import os
 import json
+import os
 import webbrowser
-from pathlib import Path
-from typing import Optional
 from dataclasses import dataclass, field
 from datetime import datetime
+from pathlib import Path
 
 import requests
 from rich.console import Console
@@ -70,11 +69,11 @@ class SaneBoxCredentials:
     """Stored credentials for SaneBox."""
 
     auth_method: str  # "oauth" | "session" | "signin"
-    access_token: Optional[str] = None
-    session_cookie: Optional[str] = None
-    active_account: Optional[str] = None
+    access_token: str | None = None
+    session_cookie: str | None = None
+    active_account: str | None = None
     accounts: list[str] = field(default_factory=list)
-    created_at: Optional[str] = None
+    created_at: str | None = None
 
     def __post_init__(self):
         if self.created_at is None:
@@ -85,7 +84,7 @@ class AuthManager:
     """Manage SaneBox authentication."""
 
     def __init__(self):
-        self.credentials: Optional[SaneBoxCredentials] = None
+        self.credentials: SaneBoxCredentials | None = None
         self._load_credentials()
 
     # ------------------------------------------------------------------
@@ -101,9 +100,13 @@ class AuthManager:
                 self.credentials = None
 
     def _save_credentials(self) -> None:
-        CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-        CREDENTIALS_FILE.write_text(json.dumps(self.credentials.__dict__, indent=2))
-        os.chmod(CREDENTIALS_FILE, 0o600)
+        # The file holds a bearer token or session cookie: create it 0600 from
+        # the start (no world-readable window) and keep its directory private.
+        CREDENTIALS_FILE.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        fd = os.open(CREDENTIALS_FILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        os.fchmod(fd, 0o600)  # tighten a pre-existing file too
+        with os.fdopen(fd, "w") as fh:
+            fh.write(json.dumps(self.credentials.__dict__, indent=2))
 
     # ------------------------------------------------------------------
     # Status helpers

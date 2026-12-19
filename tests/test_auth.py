@@ -5,10 +5,8 @@ import tempfile
 from pathlib import Path
 from unittest.mock import MagicMock, Mock, patch
 
-
 import sanebox_cli.auth as auth_module
 from sanebox_cli.auth import AuthManager, SaneBoxCredentials, get_allowed_accounts
-
 
 # ---------------------------------------------------------------------------
 # get_allowed_accounts
@@ -138,3 +136,45 @@ def test_login_signin_success(tmp_path, monkeypatch):
     assert auth.credentials.active_account == "test@example.com"
 
     auth_module.CREDENTIALS_FILE = old
+
+
+def test_save_tightens_existing_world_readable_file(tmp_path):
+    creds_file = tmp_path / "cfg" / "credentials.json"
+    creds_file.parent.mkdir()
+    creds_file.write_text("{}")
+    creds_file.chmod(0o644)
+
+    old = auth_module.CREDENTIALS_FILE
+    auth_module.CREDENTIALS_FILE = creds_file
+    try:
+        mgr = AuthManager()
+        mgr.credentials = SaneBoxCredentials(auth_method="oauth", access_token="tok")
+        mgr._save_credentials()
+        assert creds_file.stat().st_mode & 0o777 == 0o600
+        assert json.loads(creds_file.read_text())["access_token"] == "tok"
+    finally:
+        auth_module.CREDENTIALS_FILE = old
+
+
+def test_save_creates_private_config_dir():
+    mgr = AuthManager()
+    mgr.credentials = SaneBoxCredentials(auth_method="session", session_cookie="c=1")
+    mgr._save_credentials()
+    assert auth_module.CREDENTIALS_FILE.parent.stat().st_mode & 0o777 == 0o700
+    assert auth_module.CREDENTIALS_FILE.stat().st_mode & 0o777 == 0o600
+
+
+def test_signin_does_not_print_password_or_cookie(capsys):
+    mock_session = MagicMock()
+    mock_session.get.return_value = Mock(status_code=200, text="<html></html>")
+    mock_session.post.return_value = Mock(
+        status_code=200, url="https://www.sanebox.com/dashboard", text=""
+    )
+    mock_session.cookies.get = Mock(return_value="secret-cookie-value")
+
+    with patch("sanebox_cli.auth.requests.Session", return_value=mock_session):
+        assert AuthManager().login_signin("test@example.com", "hunter2-pw") is True
+
+    out = capsys.readouterr().out
+    assert "hunter2-pw" not in out
+    assert "secret-cookie-value" not in out
